@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario Vectores ₍ᐢ. .ᐢ₎</title>
+    <style>
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; max-width: 600px; margin: auto; }
+        input, button { width: 95%; padding: 8px; margin-bottom: 10px; background-color: #ffe3f9; border-radius: 10px; }
+        button { cursor: pointer; border-radius: 15px;}
+        #detalles { background-color: #d4d8f4; border: 1px solid #beb4c1; padding: 10px; min-height: 40px; border-radius: 15px; }
+    </style>
+</head>
+<body>
+
+    <h1>Inventario</h1>
+    
+    <form>
+        <h3>Datos del Producto</h3>
+        <p>
+            <label for="txtCod">Codigo:</label><br>
+            <input type="text" id="txtCod" name="codigo">
+        </p>
+        
+        <p>
+            <label for="txtNom">Nombre:</label><br>
+            <input type="text" id="txtNom" name="nombre">
+        </p>
+
+        <p>
+            <label for="txtCan">Cantidad:</label><br>
+            <input type="number" id="txtCan" name="cantidad" value="1">
+        </p>
+        
+        <p>
+            <label for="txtCost">Costo:</label><br>
+            <input type="number" id="txtCost" name="costo">
+        </p>
+        
+        <hr>
+        <h3>Acciones</h3>
+        <button type="button" id="btnAdd">Agregar</button>
+        <button type="button" id="btnFind">Buscar</button>
+        <button type="button" id="btnDel">Eliminar</button>
+        <button type="button" id="btnList">Listar</button>
+    </form>
+    
+    <hr>
+
+    <h3>Resultados:</h3>
+    <div id="detalles"></div>
+
+    <script src="producto.js"></script>
+    <script src="inventario.js"></script>
+
+    <script>
+        const miInventario = new Inventario();
+
+        const btnAdd = document.getElementById("btnAdd");
+        const btnFind = document.getElementById("btnFind");
+        const btnDel = document.getElementById("btnDel");
+        const btnList = document.getElementById("btnList");
+        const detallesDiv = document.getElementById("detalles");
+
+        btnAdd.addEventListener("click", () => {
+            const codigo = document.getElementById("txtCod").value;
+            const nombre = document.getElementById("txtNom").value;
+            const cantidad = document.getElementById("txtCan").value;
+            const costo = document.getElementById("txtCost").value;
+
+            const nuevoProducto = new Producto(codigo, nombre, cantidad, costo);
+            miInventario.agregar(nuevoProducto);
+
+            detallesDiv.innerHTML = "Nuevo producto: " + nuevoProducto.info();
+        });
+
+        btnFind.addEventListener("click", () => {
+            const codigo = document.getElementById("txtCod").value;
+            const productoEncontrado = miInventario.buscar(codigo);
+
+            if (productoEncontrado) {
+                detallesDiv.innerHTML = "Producto: " + productoEncontrado.info();
+            } else {
+                detallesDiv.innerHTML = "No existe el producto";
+            }
+        });
+
+        btnDel.addEventListener("click", () => {
+            const codigo = document.getElementById("txtCod").value;
+            const productoEliminado = miInventario.eliminar(codigo);
+            
+            if (productoEliminado) {
+                detallesDiv.innerHTML = "Producto eliminado: " + productoEliminado.info();
+            } else {
+                detallesDiv.innerHTML = "No existe el producto";
+            }
+        });
+
+        btnList.addEventListener("click", () => {
+            detallesDiv.innerHTML = miInventario.listar();
+        });
+
+    </script>
+</body>
+</html>
